@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "useUnknownInCatchVariables": false,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": [
+    "plugins/antigravity/scripts/lib/app-server.mjs",
+    "plugins/antigravity/scripts/lib/antigravity.mjs",
+    "plugins/antigravity/scripts/lib/fs.mjs",
+    "plugins/antigravity/scripts/lib/process.mjs",
+    "plugins/antigravity/scripts/lib/app-server-protocol.d.ts"
+  ]
+}
