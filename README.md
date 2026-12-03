@@ -339,9 +339,22 @@ Yes. Because the plugin invokes your local `agy` binary, your existing sign-in m
 
 Yes. Set `GOOGLE_GEMINI_BASE_URL` in your environment alongside `"modelProvider": "gemini"` and `GEMINI_API_KEY`, as documented in the [Antigravity authentication guide](https://antigravity.google/docs/install).
 
+### Is it allowed to call `agy` from Claude Code like this?
+
+Yes. The [Google Antigravity FAQ](https://antigravity.google/docs/faq) says that running the unmodified Antigravity CLI in headless mode, including calling it as a tool or subagent from another harness, is permitted under the Antigravity Terms of Service. That is how this plugin works:
+
+- it runs your own, unmodified `agy` binary with its documented flags
+- it never reads, copies, or forwards your Antigravity credentials or OAuth tokens
+- it sends whole tasks to Antigravity, which runs its own agent loop and tools; it does not use Antigravity as a raw model proxy
+- each user runs it with their own account; entitlements are not shared or pooled
+
+The same FAQ says that violations can lead to suspension of Antigravity access. Read it yourself before relying on this summary.
+
 ## Disclaimer
 
 This plugin and repository are provided **"as is"**, without warranty of any kind, express or implied. The author is **not responsible** for any excessive token consumption, API charges, quota exhaustion, billing overages, or unexpected costs incurred through your Google Antigravity, Gemini API, or LLM provider accounts when delegating tasks, reviewing code, or running background sessions. Users are advised to monitor their own quota, usage limits, and billing dashboards responsibly.
+
+You are responsible for making sure your own use of Google Antigravity complies with Google's Terms of Service and usage policies. The author is **not responsible** for any violation of those terms, or for any suspension or other action Google takes against your account as a result.
 
 ## Acknowledgements
 
